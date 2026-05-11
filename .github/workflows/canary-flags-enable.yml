@@ -66,7 +66,7 @@ jobs:
             target_environment: ${{ steps.command.outputs.target_environment }}
         steps:
             - name: React to comment
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               with:
                   script: |
                       await github.rest.reactions.createForIssueComment({
@@ -78,7 +78,7 @@ jobs:
 
             - name: Parse command and validate
               id: command
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               env:
                   ACTOR: ${{ github.actor }}
               with:
@@ -232,7 +232,7 @@ jobs:
 
             - name: Add canary-flags label
               if: steps.command.outputs.should_build == 'true'
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               env:
                   PR_NUMBER: ${{ steps.command.outputs.pr_number }}
               with:
@@ -248,7 +248,7 @@ jobs:
 
             - name: Report failure on PR
               if: failure()
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               with:
                   script: |
                       const prNumber = context.payload.issue.number;
@@ -283,7 +283,7 @@ jobs:
         steps:
             - name: Resolve PR info and validate approval
               id: pr_info
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               env:
                   COMMENT_PR_NUMBER: ${{ needs.handle_comment.outputs.pr_number }}
                   COMMENT_PR_HEAD_SHA: ${{ needs.handle_comment.outputs.pr_head_sha }}
@@ -379,7 +379,7 @@ jobs:
 
             - name: Verify canary label was authorized
               if: github.event_name == 'pull_request'
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               env:
                   PR_NUMBER: ${{ steps.pr_info.outputs.pr_number }}
               with:
@@ -440,7 +440,7 @@ jobs:
 
             - name: Verify PR author is org member
               if: github.event_name != 'issue_comment'
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               env:
                   PR_AUTHOR: ${{ steps.pr_info.outputs.pr_author }}
               with:
@@ -472,7 +472,7 @@ jobs:
 
             - name: Verify team membership
               if: github.event_name == 'workflow_dispatch'
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               env:
                   ACTOR: ${{ github.actor }}
               with:
@@ -591,7 +591,7 @@ jobs:
                   private_key: ${{ secrets.GH_APP_CHARTS_DEPLOYER_PRIVATE_KEY }}
 
             - name: Dispatch canary deployment to charts repo
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               env:
                   PR_NUMBER: ${{ steps.pr_info.outputs.pr_number }}
                   IMAGE_TAG: ${{ steps.pr_info.outputs.image_tag }}
@@ -632,7 +632,7 @@ jobs:
 
             - name: Report success on PR
               if: success() && github.event_name == 'issue_comment'
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               env:
                   PR_NUMBER: ${{ steps.pr_info.outputs.pr_number }}
                   IMAGE_TAG: ${{ steps.pr_info.outputs.image_tag }}
@@ -668,7 +668,7 @@ jobs:
 
             - name: Report failure on PR
               if: failure() && github.event_name == 'issue_comment'
-              uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               with:
                   script: |
                       const prNumber = context.payload.issue.number;
