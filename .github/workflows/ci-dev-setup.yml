@@ -24,7 +24,7 @@ jobs:
               uses: actions/checkout@v6
 
             - name: Install Flox
-              uses: flox/install-flox-action@5d676fd0285f8d6be465cb73a28aa3892144978b # v2.3.0
+              uses: flox/install-flox-action@9428713e8d3883274c334b4b95b8830beebd24d2 # v2.3.0
 
             - name: Activate Flox and verify dev setup
               run: |
